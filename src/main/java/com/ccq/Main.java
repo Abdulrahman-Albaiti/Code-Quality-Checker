@@ -69,7 +69,7 @@ public class Main {
      */
     private static void registerRules(Analyzer analyzer) {
         // ===== Member 2: syntax =====
-        // analyzer.register(new com.ccq.syntax.BracketChecker());
+        com.ccq.syntax.SyntaxRules.rules().forEach(analyzer::register);
 
         // ===== Member 3: rules.variables =====
         com.ccq.rules.variables.VariableRules.rules().forEach(analyzer::register);
