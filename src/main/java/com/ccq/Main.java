@@ -72,7 +72,7 @@ public class Main {
         // analyzer.register(new com.ccq.syntax.BracketChecker());
 
         // ===== Member 3: rules.variables =====
-        // analyzer.register(new com.ccq.rules.variables.UnusedVariableRule());
+        com.ccq.rules.variables.VariableRules.rules().forEach(analyzer::register);
 
         // ===== Member 4: rules.logic =====
         analyzer.register(new com.ccq.rules.logic.IncorrectConditionRule());
