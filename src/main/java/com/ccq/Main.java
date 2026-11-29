@@ -75,7 +75,13 @@ public class Main {
         // analyzer.register(new com.ccq.rules.variables.UnusedVariableRule());
 
         // ===== Member 4: rules.logic =====
-        // analyzer.register(new com.ccq.rules.logic.DivisionByZeroRule());
+        analyzer.register(new com.ccq.rules.logic.IncorrectConditionRule());
+        analyzer.register(new com.ccq.rules.logic.DeadCodeRule());
+        analyzer.register(new com.ccq.rules.logic.EmptyBranchRule());
+        analyzer.register(new com.ccq.rules.logic.InfiniteLoopRule());
+        analyzer.register(new com.ccq.rules.logic.MissingReturnRule());
+        analyzer.register(new com.ccq.rules.logic.IncorrectLoopRule());
+        analyzer.register(new com.ccq.rules.logic.DivisionByZeroRule());
 
         // ===== Member 5: rules.quality =====
         // analyzer.register(new com.ccq.rules.quality.LongMethodRule());
