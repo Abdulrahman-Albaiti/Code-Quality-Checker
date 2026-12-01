@@ -84,6 +84,7 @@ public class Main {
         analyzer.register(new com.ccq.rules.logic.DivisionByZeroRule());
 
         // ===== Member 5: rules.quality =====
-        // analyzer.register(new com.ccq.rules.quality.LongMethodRule());
+        com.ccq.rules.quality.QualityRules.rules()
+                .forEach(analyzer::register);
     }
 }
