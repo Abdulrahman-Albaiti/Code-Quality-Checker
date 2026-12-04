@@ -236,16 +236,6 @@ Main ──► Config.load()
 
 ---
 
-## Testing
-
-```bash
-mvn test
-```
-
-The tests cover all four rule categories and the PDF report.
-
----
-
 ## Team
 
 | Member | Responsibility |
