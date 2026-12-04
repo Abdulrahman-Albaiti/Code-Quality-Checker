@@ -6,7 +6,7 @@ import com.ccq.core.Config;
 import com.ccq.core.FileScanner;
 import com.ccq.core.Severity;
 import com.ccq.core.SourceLoader;
-import com.ccq.report.TxtReport;
+import com.ccq.report.PdfReport;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -45,14 +45,14 @@ public class Main {
             }
 
             AnalysisResult result = analyzer.analyze(files);
-            Path report = new TxtReport().write(result, args[0]);
+            Path pdfReport = new PdfReport().write(result, args[0]);
 
             System.out.printf("Analyzed %d file(s): %d defect(s) found "
                             + "(CRITICAL %d, HIGH %d, MEDIUM %d, LOW %d)%n",
                     result.getFileCount(), result.getTotalDefects(),
                     result.count(Severity.CRITICAL), result.count(Severity.HIGH),
                     result.count(Severity.MEDIUM), result.count(Severity.LOW));
-            System.out.println("Report saved to " + report);
+            System.out.println("PDF report saved to " + pdfReport);
 
         } catch (IllegalArgumentException e) {
             System.err.println("Error: " + e.getMessage());
